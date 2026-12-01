@@ -1,0 +1,17 @@
+# Configuration used for the reported LCC-FASD results.
+# Any key can be overridden on the command line, e.g. --epochs 1 --models resnet18.
+data_root: data/LCC_FASD          # folder containing LCC_FASD_training/_development/_evaluation
+results_dir: runs/lcc_fasd        # checkpoints, history.csv, predictions (git-ignored)
+models: [custom_cnn, resnet18, efficientnet_b0, mobilenet_v3_large, deit_tiny]
+epochs: 15
+batch_size: 32
+image_size: 224
+learning_rate: 0.0002
+weight_decay: 0.0001
+patience: 5                       # early stopping on validation AUC
+loss: focal                       # focal | bce (both weighted by n_real / n_spoof)
+focal_gamma: 2.0
+num_workers: 2
+seed: 42
+pretrained: true                  # ImageNet weights (custom_cnn is always trained from scratch)
+deterministic: true

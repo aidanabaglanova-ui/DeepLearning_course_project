@@ -1,0 +1,31 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "lcc-fas"
+version = "1.0.0"
+description = "Face anti-spoofing on LCC-FASD: five CNN/transformer baselines"
+requires-python = ">=3.10"
+readme = "README.md"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src", "scripts"]
+addopts = "-q"
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+include = ["src/**/*.py", "scripts/download_data.py", "scripts/make_sample_data.py",
+           "scripts/collect_released_results.py", "tests/**/*.py"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "N"]
+ignore = ["N812"]  # `import torch.nn.functional as F` is the PyTorch convention
+
+[tool.ruff.lint.isort]
+known-first-party = ["lcc_fas"]

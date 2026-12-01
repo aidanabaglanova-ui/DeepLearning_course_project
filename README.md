@@ -2,7 +2,106 @@
 
 **Team:** Aidana, Diana, Temirlan  
 **Current stage:** Binary baselines trained and evaluated  
-**Last updated:** 17 November 2026
+**Last updated:** 1 December 2026  
+**Release:** v1.0 · [Website demo](https://deeplearningcourseproject-production.up.railway.app/)
+
+## Repository structure
+
+```
+src/lcc_fas/        LCC-FASD package: data, models, losses, metrics, training engine, plots, CLI
+configs/            YAML experiment configs (lcc_fasd.yaml = reported run, smoke.yaml = quick check)
+scripts/            data downloader/unpacker, synthetic sample data, results-table builder
+notebooks/          Colab notebook used for the original LCC-FASD training runs
+tests/              unit tests for metrics, losses, models, data loading + end-to-end smoke test
+results/lcc_fasd/   final metrics table and plots of the released models
+website/            Streamlit demo; website/models/ holds the final ONNX models + metadata
+report/             IEEE-format final report (LaTeX) and its figures
+core.py, train.py, evaluate.py, compare.py, app.py   CelebA-Spoof baselines (ResNet18, ViT-B/16)
+```
+
+## LCC-FASD pipeline (five architectures)
+
+Binary real/spoof classification on the official LCC-FASD splits with Custom CNN,
+ResNet18, EfficientNet-B0, MobileNetV3-Large and DeiT-Tiny. Full images are resized to
+224×224 (no face cropping). Labels: `0 = real`, `1 = spoof`.
+
+### 1. Setup
+
+```bash
+python3 -m venv .venv && source .venv/bin/activate
+make setup            # = pip install -r requirements-dev.txt
+make test             # unit tests (CPU, ~10 s)
+```
+
+For GPU training install the CUDA build of `torch`/`torchvision` from
+[pytorch.org](https://pytorch.org/get-started/) first.
+
+### 2. Data
+
+LCC-FASD (Timoshenko et al., 2019) is **not** stored in this repository. Get `LCC_FASD.zip`
+from the dataset authors, then unpack and check it:
+
+```bash
+make data ZIP=/path/to/LCC_FASD.zip       # or: make data URL=https://<direct link>
+```
+
+This extracts to `data/LCC_FASD/` and prints the number of real/spoof images per split
+(expected: 8,299 train, 2,948 development, 7,580 evaluation; the evaluation split has 314
+real and 7,266 spoof images).
+
+No dataset? `make smoke` creates a tiny **synthetic** dataset with the same folder layout
+(random textures, not faces) and runs the full train → evaluate → plot pipeline on the CPU
+in about a minute. It only checks that the code works.
+
+### 3. Train and evaluate (one command each)
+
+```bash
+make train       # trains all 5 models, selects threshold on development, evaluates on test
+make evaluate    # re-evaluates saved checkpoints without training
+make compare     # rebuilds results/lcc_fasd/{metrics.csv,metrics.md,plots/,logs/}
+```
+
+Equivalent CLI: `PYTHONPATH=src python -m lcc_fas train --config configs/lcc_fasd.yaml
+[--models resnet18 --epochs 3]`. Checkpoints and per-epoch logs go to `runs/lcc_fasd/<model>/`
+(`best.pt`, `history.csv`, `test_predictions.csv`, `test_metrics.json`, `threshold.json`).
+Interrupted runs resume from `latest.pt`; finished runs are skipped.
+
+**Settings** (`configs/lcc_fasd.yaml`): class-weighted focal loss (γ = 2, spoof weight
+n_real/n_spoof), AdamW (lr 2·10⁻⁴, weight decay 10⁻⁴), batch 32, up to 15 epochs, early
+stopping after 5 epochs without validation-AUC improvement, augmentation with horizontal flips
+and colour jitter. The threshold maximises TPR − FPR (= minimum ACER) on the development split
+and is then fixed for the test split.
+
+**Reproducibility:** seed 42 for Python, NumPy, PyTorch and the DataLoader shuffling generator
+and workers; cuDNN benchmarking is disabled and deterministic kernels are requested. GPU
+training with mixed precision can still differ slightly between GPU types and library
+versions.
+
+### 4. Results and released models
+
+Test results on LCC-FASD (7,580 images). Regenerate this table from the released model cards
+with `make results` (no dataset or GPU needed).
+
+| Model | AUC ↑ | APCER % ↓ | BPCER % ↓ | ACER % ↓ | Threshold | Best epoch | ONNX size |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Custom CNN | 0.9005 | 18.58 | 13.69 | 16.14 | 0.443 | 8 | 1.3 MB |
+| ResNet18 | 0.9661 | **2.08** | 14.97 | 8.52 | 0.225 | 3 | 44.7 MB |
+| EfficientNet-B0 | 0.9817 | 3.36 | 10.51 | 6.93 | 0.417 | 4 | 16.0 MB |
+| **MobileNetV3-Large** | **0.9932** | 2.39 | **8.92** | **5.66** | 0.487 | 8 | 16.8 MB |
+| DeiT-Tiny | 0.9694 | 4.69 | 15.92 | 10.31 | 0.531 | 9 | 22.2 MB |
+
+- **Final models:** `website/models/lcc_<model>.onnx` with `lcc_<model>.json` (threshold,
+  preprocessing, SHA-256, test metrics, ONNX-vs-PyTorch parity check). PyTorch `best.pt`
+  checkpoints are attached to the GitHub release **v1.0**.
+- **Saved outputs:** `results/lcc_fasd/` — `released_metrics.{csv,md}`, comparison plots
+  (`plots/lcc_error_rates.png`, `plots/lcc_roc.png`) and prediction examples. After
+  `make train`/`make compare`, per-model plots and training logs are written to
+  `results/lcc_fasd/plots/` and `results/lcc_fasd/logs/`.
+- **ONNX export:** `make export-onnx` (requires `pip install -r website/requirements-export.txt`).
+
+### Code quality
+
+`make lint` (ruff linter + formatter check), `make format`, `make test` (pytest).
 
 ## Task list
 
@@ -118,7 +217,7 @@ Because some archive parts were missing, only part of CelebA-Spoof was recovered
 | Peak process RAM | Not measured | Not measured |
 | Peak GPU memory | Not measured | Not measured |
 
-## How to run the code
+## How to run the CelebA-Spoof baselines
 
 Run the following commands from the project directory. Use the same CSV manifests for both architectures.
 

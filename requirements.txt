@@ -1,0 +1,12 @@
+# Training / evaluation environment (Python 3.10+).
+# For a GPU, install torch/torchvision first following https://pytorch.org/get-started/
+torch>=2.4
+torchvision>=0.19
+timm>=1.0
+numpy>=1.26
+pandas>=2.2
+scikit-learn>=1.5
+matplotlib>=3.8
+Pillow>=10.4
+PyYAML>=6.0
+tqdm>=4.66

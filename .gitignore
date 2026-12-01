@@ -1,0 +1,48 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+build/
+dist/
+.venv/
+venv/
+.env
+
+# Tools
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.ipynb_checkpoints/
+.coverage
+htmlcov/
+
+# Data and training outputs (never commit raw datasets)
+data/
+runs/
+*.zip
+*.tar
+*.tar.gz
+wandb/
+lightning_logs/
+
+# PyTorch checkpoints are attached to the GitHub release instead
+*.pt
+*.pth
+*.ckpt
+
+# LaTeX build files
+report/*.aux
+report/*.log
+report/*.out
+report/*.bbl
+report/*.blg
+report/*.synctex.gz
+report/*.fls
+report/*.fdb_latexmk
+
+# OS / editors
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/

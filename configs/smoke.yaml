@@ -1,0 +1,17 @@
+# Fast end-to-end check on the synthetic sample dataset (make sample-data).
+# Runs on a CPU in under a minute; the numbers are meaningless.
+data_root: data/sample_lcc_fasd
+results_dir: runs/smoke
+models: [custom_cnn]
+epochs: 2
+batch_size: 8
+image_size: 64
+learning_rate: 0.001
+weight_decay: 0.0001
+patience: 5
+loss: focal
+focal_gamma: 2.0
+num_workers: 0
+seed: 42
+pretrained: false
+deterministic: true
