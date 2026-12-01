@@ -31,15 +31,8 @@ lightning_logs/
 *.pth
 *.ckpt
 
-# LaTeX build files
-report/*.aux
-report/*.log
-report/*.out
-report/*.bbl
-report/*.blg
-report/*.synctex.gz
-report/*.fls
-report/*.fdb_latexmk
+# Final report is submitted separately
+report/
 
 # OS / editors
 .DS_Store

@@ -15,7 +15,6 @@ notebooks/          Colab notebook used for the original LCC-FASD training runs
 tests/              unit tests for metrics, losses, models, data loading + end-to-end smoke test
 results/lcc_fasd/   final metrics table and plots of the released models
 website/            Streamlit demo; website/models/ holds the final ONNX models + metadata
-report/             IEEE-format final report (LaTeX) and its figures
 core.py, train.py, evaluate.py, compare.py, app.py   CelebA-Spoof baselines (ResNet18, ViT-B/16)
 ```
 
