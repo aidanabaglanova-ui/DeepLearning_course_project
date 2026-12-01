@@ -1,7 +1,8 @@
-"""ISO/IEC 30107-3 error rates, threshold selection and confidence intervals.
+"""APCER, BPCER and ACER, threshold selection and confidence intervals.
 
 Spoof is the positive class, so APCER is the false-negative rate (attacks
-accepted as real) and BPCER is the false-positive rate (real faces rejected).
+accepted as real) and BPCER is the false-positive rate (real faces rejected),
+as in ISO/IEC 30107-3. ACER, their average, is a common FAS benchmark metric.
 """
 
 from __future__ import annotations

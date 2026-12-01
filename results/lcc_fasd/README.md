@@ -12,7 +12,7 @@ Outputs of the original training runs (`notebooks/LCC_FASD_Colab_Training.ipynb`
 | `logs/split_counts.csv` | Real/spoof image counts per split |
 | `plots/<model>_training_and_evaluation.png` | Loss, accuracy, validation metrics, test ROC, confusion matrix, score histogram |
 | `plots/all_models_comparison.png`, `plots/all_models_roc.png` | Comparison of all models (notebook output) |
-| `plots/lcc_error_rates.png`, `plots/lcc_roc.png` | Same comparison as used in the presentation and report |
+| `plots/lcc_error_rates.png`, `plots/lcc_roc.png` | Same comparison as shown in the presentation |
 | `plots/lcc_example_{0..3}.png` | Test examples: correct real, correct spoof, missed attack, rejected real |
 | `checkpoints_sha256.txt` | SHA-256 of the PyTorch checkpoints attached to the GitHub release v1.0 |
 

@@ -46,7 +46,7 @@ def test_choose_threshold_is_within_unit_interval():
 
 
 def test_wilson_interval_known_value():
-    low, high = wilson_interval(28, 314)  # MobileNetV3-Large BPCER in the report
+    low, high = wilson_interval(28, 314)  # MobileNetV3-Large: 28 of 314 real test images rejected
     assert low == pytest.approx(0.0624, abs=1e-4)
     assert high == pytest.approx(0.1259, abs=1e-4)
 
